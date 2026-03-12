@@ -35,7 +35,11 @@ function playVideo(filePath) {
         '--no-osd-bar',
         '--loop',
         '--vo=gpu',
-        '--hwdec=auto', // Changed to auto for better compatibility across devices
+        '--hwdec=auto-safe', // 'auto-safe' is more stable than 'auto' or 'mmal' on Debian
+        '--vd-lavc-dr=yes',  // Direct rendering to save CPU
+        '--cache=yes',       // Enable caching
+        '--demuxer-max-bytes=100M', // Buffer up to 100MB of the video
+        '--video-sync=display-resample', // Keeps video in sync with display clock
         filePath
     ], {
         env: { ...process.env, DISPLAY: ':0' }

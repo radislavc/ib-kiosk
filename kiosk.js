@@ -23,20 +23,20 @@ let mpvProcess = null;
 function playVideo(filePath) {
     if (mpvProcess) {
         console.log('🛑 Stopping current video...');
-        mpvProcess.kill();
+        mpvProcess.kill('SIGKILL'); // Force kill to ensure the GPU resource is released
     }
 
     console.log('🎬 Starting playback:', filePath);
 
-    // Using 'drm' and 'x11' is often more stable for image-slide style videos
     mpvProcess = spawn('mpv', [
         '--fs',
         '--no-osc',
         '--no-osd-bar',
         '--loop',
-        '--vo=gpu',        // Use GPU for rendering
-        '--hwdec=no',      // Disable HW decoding (2MB files don't need it and it often causes freezes)
-        '--cache=no',      // Don't cache local files
+        '--vo=x11',        // Switch from GPU to X11 for maximum stability on slideshows
+        '--hwdec=no',      // DISABLE hardware decoding entirely
+        '--framedrop=no',  // Don't skip frames
+        '--video-sync=display-desync', // Prioritize playback over sync
         filePath
     ], {
         env: { ...process.env, DISPLAY: ':0' }

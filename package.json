@@ -1,0 +1,10 @@
+{
+  "name": "ib-kiosk",
+  "version": "1.0.0",
+  "description": "MQTT Video Player Kiosk",
+  "main": "kiosk.js",
+  "dependencies": {
+    "mqtt": "^5.0.0",
+    "axios": "^1.6.0"
+  }
+}

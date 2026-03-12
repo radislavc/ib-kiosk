@@ -28,18 +28,15 @@ function playVideo(filePath) {
 
     console.log('🎬 Starting playback:', filePath);
 
-    // --vo=gpu and --hwdec=mmal are used for Raspberry Pi hardware acceleration
+    // Using 'drm' and 'x11' is often more stable for image-slide style videos
     mpvProcess = spawn('mpv', [
         '--fs',
         '--no-osc',
         '--no-osd-bar',
         '--loop',
-        '--vo=gpu',
-        '--hwdec=auto-safe', // 'auto-safe' is more stable than 'auto' or 'mmal' on Debian
-        '--vd-lavc-dr=yes',  // Direct rendering to save CPU
-        '--cache=yes',       // Enable caching
-        '--demuxer-max-bytes=100M', // Buffer up to 100MB of the video
-        '--video-sync=display-resample', // Keeps video in sync with display clock
+        '--vo=gpu',        // Use GPU for rendering
+        '--hwdec=no',      // Disable HW decoding (2MB files don't need it and it often causes freezes)
+        '--cache=no',      // Don't cache local files
         filePath
     ], {
         env: { ...process.env, DISPLAY: ':0' }
